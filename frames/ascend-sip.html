@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCEND Engine Strategic Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700;6..72,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+html,body{margin:0;background:#fff}
+.ascend-app{display:grid;grid-template-columns:minmax(260px,560px) minmax(280px,1fr);gap:28px;align-items:start;max-width:1100px;margin:0 auto;padding:16px;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+.ascend-app .wheel{width:100%;height:auto;display:block}
+.ascend-app .panel{display:none}
+.ascend-app .panel.active{display:block}
+.ascend-app .hint{display:block}
+.ascend-app .hint.hidden{display:none}
+.ascend-app .hint span{display:block;font-size:13px;font-weight:600;line-height:1.2;color:#555}
+.ascend-app .hint strong{font-family:"Newsreader",Georgia,"Times New Roman",serif;display:block;font-size:22px;font-weight:800;line-height:1.1;color:#2f2a6e;margin-bottom:6px}
+.ascend-app .hint p{font-size:15px;line-height:1.45;color:#222}
+@media (max-width:760px){.ascend-app{grid-template-columns:1fr}}
+
+.ard.ard,.ard.ard *{box-sizing:border-box;margin:0;padding:0;float:none;width:auto;height:auto;min-width:0;border:0;background:none;text-transform:none;text-align:left;letter-spacing:normal;word-break:normal;overflow-wrap:break-word;hyphens:none;white-space:normal;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.45;color:#fff}
+.ard.ard{display:flex;flex-direction:column;width:100%}
+.ard .ard-head{display:block;margin-bottom:6px}
+.ard .ard-head span{display:block;font-size:13px;font-weight:600;line-height:1.2;color:#555}
+.ard .ard-head strong{font-family:"Newsreader",Georgia,"Times New Roman",serif;display:block;font-size:22px;font-weight:800;line-height:1.1;color:#2f2a6e}
+.ard .ard-subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease,opacity .22s ease}
+.ard .ard-subwrap>div{min-height:0;overflow:hidden}
+.ard:has(.ard-card:hover,.ard-card:focus-visible) .ard-subwrap{grid-template-rows:0fr;opacity:0}
+.ard .ard-sub{display:block;margin:0 0 10px;padding-left:10px;border-left:3px solid #2aa9e0;font-size:12px;line-height:1.4;color:#444}
+.ard .ard-card{display:block;padding-bottom:6px;outline:none}
+.ard .ard-box{display:block;border-radius:6px;border-top:4px solid #2aa9e0;background:linear-gradient(160deg,#2f2a6e,#221e55);overflow:hidden;transition:box-shadow .2s}
+.ard .ard-card:hover .ard-box,.ard .ard-card:focus-visible .ard-box{box-shadow:0 0 0 2px rgba(42,169,224,.5)}
+.ard .ard-title{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:default}
+.ard .ard-title::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid #2aa9e0;border-bottom:2px solid #2aa9e0;transform:rotate(45deg);transition:transform .22s}
+.ard .ard-card:hover .ard-title::after,.ard .ard-card:focus-visible .ard-title::after{transform:rotate(225deg)}
+.ard .ard-title b{font-family:"Newsreader",Georgia,"Times New Roman",serif;flex:none;white-space:nowrap;font-size:24px;font-weight:800;line-height:1;color:#2aa9e0}
+.ard .ard-title em{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-style:normal;font-size:13px;font-weight:700;line-height:1.2;color:#2aa9e0}
+.ard .ard-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.ard .ard-card:hover .ard-panel,.ard .ard-card:focus-visible .ard-panel{grid-template-rows:1fr}
+.ard .ard-body{display:flex;flex-direction:column;gap:8px;min-height:0;max-height:clamp(140px,calc(100vh - 300px),420px);overflow-x:hidden;overflow-y:auto;margin:0 14px;border-top:1px solid rgba(255,255,255,.18);scrollbar-width:thin;scrollbar-color:#2aa9e0 transparent}
+.ard .ard-body>p:first-child{font-size:13px;line-height:1.4}
+.ard .ard-body>:first-child{margin-top:10px}
+.ard .ard-body>:last-child{margin-bottom:12px}
+.ard .ard-fund{padding:6px 10px;border-left:3px solid #2aa9e0;background:rgba(42,169,224,.14);font-size:13px;line-height:1.35}
+.ard .ard-fund b{display:inline;margin:0 6px 0 0;font-size:12px;font-weight:700;line-height:1.35;color:#2aa9e0}
+.ard .ard-ex-title{font-size:12px;font-weight:700;color:#2aa9e0;margin-bottom:-4px}
+.ard .ard-ex{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ard .ard-ex li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.35;list-style:none}
+.ard .ard-ex li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:#2aa9e0;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ard .ard-panel,.ard .ard-title::after,.ard .ard-subwrap{transition:none}}
+
+.ati.ati,.ati.ati *{box-sizing:border-box;margin:0;padding:0;float:none;width:auto;height:auto;min-width:0;border:0;background:none;text-transform:none;text-align:left;letter-spacing:normal;word-break:normal;overflow-wrap:break-word;hyphens:none;white-space:normal;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.45;color:#221e55}
+.ati.ati{display:flex;flex-direction:column;width:100%}
+.ati .ati-head{display:block;margin-bottom:6px}
+.ati .ati-head span{display:block;font-size:13px;font-weight:600;line-height:1.2;color:#555}
+.ati .ati-head strong{font-family:"Newsreader",Georgia,"Times New Roman",serif;display:block;font-size:22px;font-weight:800;line-height:1.1;color:#2f2a6e}
+.ati .ati-subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease,opacity .22s ease}
+.ati .ati-subwrap>div{min-height:0;overflow:hidden}
+.ati:has(.ati-card:hover,.ati-card:focus-visible) .ati-subwrap{grid-template-rows:0fr;opacity:0}
+.ati .ati-sub{display:block;margin:0 0 10px;padding-left:10px;border-left:3px solid #2f2a6e;font-size:12px;line-height:1.4;color:#444}
+.ati .ati-card{display:block;padding-bottom:6px;outline:none}
+.ati .ati-box{display:block;border-radius:6px;border-top:4px solid #2f2a6e;background:linear-gradient(160deg,#3cabe2,#2a95cf);overflow:hidden;transition:box-shadow .2s}
+.ati .ati-card:hover .ati-box,.ati .ati-card:focus-visible .ati-box{box-shadow:0 0 0 2px rgba(47,42,110,.5)}
+.ati .ati-title{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:default}
+.ati .ati-title::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);transition:transform .22s}
+.ati .ati-card:hover .ati-title::after,.ati .ati-card:focus-visible .ati-title::after{transform:rotate(225deg)}
+.ati .ati-title em{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-style:normal;font-size:15px;font-weight:800;line-height:1.2;color:#fff}
+.ati .ati-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.ati .ati-card:hover .ati-panel,.ati .ati-card:focus-visible .ati-panel{grid-template-rows:1fr}
+.ati .ati-body{display:flex;flex-direction:column;gap:8px;min-height:0;max-height:clamp(140px,calc(100vh - 300px),420px);overflow-x:hidden;overflow-y:auto;margin:0 14px;border-top:1px solid rgba(255,255,255,.45);scrollbar-width:thin;scrollbar-color:#2f2a6e transparent}
+.ati .ati-body>p:first-child{font-size:13px;line-height:1.4;font-weight:600}
+.ati .ati-body>:first-child{margin-top:10px}
+.ati .ati-body>:last-child{margin-bottom:12px}
+.ati .ati-fund{padding:6px 10px;border-left:3px solid #2f2a6e;background:rgba(47,42,110,.14);font-size:13px;line-height:1.35}
+.ati .ati-fund b{display:inline;margin:0 6px 0 0;font-size:12px;font-weight:800;line-height:1.35;color:#2f2a6e}
+.ati .ati-ex-title{font-size:12px;font-weight:800;color:#2f2a6e;margin-bottom:-4px}
+.ati .ati-ex{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ati .ati-ex li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.35;list-style:none}
+.ati .ati-ex li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:#2f2a6e;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ati .ati-panel,.ati .ati-title::after,.ati .ati-subwrap{transition:none}}
+
+.awd.awd,.awd.awd *{box-sizing:border-box;margin:0;padding:0;float:none;width:auto;height:auto;min-width:0;border:0;background:none;text-transform:none;text-align:left;letter-spacing:normal;word-break:normal;overflow-wrap:break-word;hyphens:none;white-space:normal;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.45;color:#fff}
+.awd.awd{display:flex;flex-direction:column;width:100%}
+.awd .awd-head{display:block;margin-bottom:6px}
+.awd .awd-head span{display:block;font-size:13px;font-weight:600;line-height:1.2;color:#555}
+.awd .awd-head strong{font-family:"Newsreader",Georgia,"Times New Roman",serif;display:block;font-size:22px;font-weight:800;line-height:1.1;color:#2f2a6e}
+.awd .awd-subwrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .22s ease,opacity .22s ease}
+.awd .awd-subwrap>div{min-height:0;overflow:hidden}
+.awd:has(.awd-card:hover,.awd-card:focus-visible) .awd-subwrap{grid-template-rows:0fr;opacity:0}
+.awd .awd-sub{display:block;margin:0 0 10px;padding-left:10px;border-left:3px solid #7b3fc4;font-size:12px;line-height:1.4;color:#444}
+.awd .awd-card{display:block;padding-bottom:6px;outline:none}
+.awd .awd-box{display:block;border-radius:6px;border-top:4px solid #c9a6f5;background:linear-gradient(160deg,#5b2a9e,#43207a);overflow:hidden;transition:box-shadow .2s}
+.awd .awd-card:hover .awd-box,.awd .awd-card:focus-visible .awd-box{box-shadow:0 0 0 2px rgba(201,166,245,.6)}
+.awd .awd-title{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:default}
+.awd .awd-title::after{content:"";flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid #c9a6f5;border-bottom:2px solid #c9a6f5;transform:rotate(45deg);transition:transform .22s}
+.awd .awd-card:hover .awd-title::after,.awd .awd-card:focus-visible .awd-title::after{transform:rotate(225deg)}
+.awd .awd-title em{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-style:normal;font-size:15px;font-weight:800;line-height:1.2;color:#c9a6f5}
+.awd .awd-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s ease}
+.awd .awd-card:hover .awd-panel,.awd .awd-card:focus-visible .awd-panel{grid-template-rows:1fr}
+.awd .awd-body{display:flex;flex-direction:column;gap:8px;min-height:0;max-height:clamp(140px,calc(100vh - 300px),420px);overflow-x:hidden;overflow-y:auto;margin:0 14px;border-top:1px solid rgba(255,255,255,.18);scrollbar-width:thin;scrollbar-color:#c9a6f5 transparent}
+.awd .awd-body>p:first-child{font-size:13px;line-height:1.4}
+.awd .awd-body>:first-child{margin-top:10px}
+.awd .awd-body>:last-child{margin-bottom:12px}
+.awd .awd-fund{padding:6px 10px;border-left:3px solid #c9a6f5;background:rgba(201,166,245,.14);font-size:13px;line-height:1.35}
+.awd .awd-fund b{display:inline;margin:0 6px 0 0;font-size:12px;font-weight:800;line-height:1.35;color:#c9a6f5}
+.awd .awd-ex-title{font-size:12px;font-weight:800;color:#c9a6f5;margin-bottom:-4px}
+.awd .awd-ex{list-style:none;display:flex;flex-direction:column;gap:3px}
+.awd .awd-ex li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.35;list-style:none}
+.awd .awd-ex li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;background:#c9a6f5;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.awd .awd-panel,.awd .awd-title::after,.awd .awd-subwrap{transition:none}}
+
+</style></head>
+<body>
+<div class="ascend-app" id="ascend-app">
+<div class="wheel-wrap">
+<svg class="wheel" viewBox="86 42 560 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .segment { cursor: pointer; outline: none; }
+  .segment .shape { transition: filter .2s ease, opacity .2s ease; }
+  .segment:hover .shape,
+  .segment:focus .shape { filter: brightness(1.12) saturate(1.1); }
+  .segment .ring { transition: stroke-width .2s ease; }
+  .segment:hover .ring,
+  .segment:focus .ring,
+  .segment.selected .ring { stroke-width: 10; }
+  .segment.selected .shape { filter: brightness(0.92); }
+  .segment .label { transition: font-weight .2s ease; }
+  .segment:hover .label,
+  .segment:focus .label { font-weight: 800; }
+  .label { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 600; }
+  .icon { stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; pointer-events: none; }
+  .teeth { stroke: #fff; stroke-width: 9; fill: none; pointer-events: none; }
+  .label, .icon, .teeth { pointer-events: none; }
+</style>
+
+<g id="Wheel">
+
+  <!-- RESEARCH (top, blue) -->
+  <g id="research" class="segment" tabindex="0" role="button" aria-label="Research">
+    <path class="shape" d="M141.7 192.5 A259.0 259.0 0 0 1 590.3 192.5 L457.8 269.0 A106.0 106.0 0 0 0 274.2 269.0 Z" fill="#8DB8EA" stroke="#fff" stroke-width="12" stroke-linejoin="miter"/>
+    <path class="ring" d="M285.2 268.4 A97 97 0 0 1 446.8 268.4" stroke="#8DB8EA" stroke-width="6" stroke-linecap="butt"/>
+    <g class="label" fill="#fff">
+      <text transform="translate(305.9 209.0) rotate(332.0)" text-anchor="middle">R</text>
+      <text transform="translate(322.2 201.7) rotate(340.0)" text-anchor="middle">E</text>
+      <text transform="translate(339.4 196.8) rotate(348.0)" text-anchor="middle">S</text>
+      <text transform="translate(357.1 194.3) rotate(356.0)" text-anchor="middle">E</text>
+      <text transform="translate(374.9 194.3) rotate(364.0)" text-anchor="middle">A</text>
+      <text transform="translate(392.6 196.8) rotate(372.0)" text-anchor="middle">R</text>
+      <text transform="translate(409.8 201.7) rotate(380.0)" text-anchor="middle">C</text>
+      <text transform="translate(426.1 209.0) rotate(388.0)" text-anchor="middle">H</text>
+    </g>
+    <g id="research-icon" transform="translate(366.0 122.0) scale(0.62) translate(-366 -152)"><path d="M358.7 115.5 L358.0 117.2 L358.0 118.3 L358.3 119.2 L359.5 120.3 L362.8 121.8 L363.8 122.0 L367.2 124.0 L371.3 127.8 L373.3 129.2 L374.7 129.2 L376.5 128.5 L377.5 127.0 L377.7 126.5 L377.5 125.5 L376.8 124.2 L371.8 119.2 L367.5 116.7 L363.5 115.0 L361.7 114.5 L360.3 114.5 L359.2 115.0Z M352.8 113.0 L352.0 113.3 L350.8 114.3 L350.3 115.5 L350.3 116.8 L351.0 118.0 L351.8 118.8 L352.8 119.2 L354.2 119.2 L355.3 118.7 L356.3 117.3 L356.5 115.3 L356.0 114.3 L355.2 113.5 L354.2 113.0Z M328.5 112.8 L326.8 114.5 L322.8 119.5 L319.7 125.2 L319.0 126.0 L318.8 127.0 L318.0 129.0 L317.8 130.3 L317.0 132.3 L316.2 141.0 L317.0 150.0 L317.8 152.0 L318.0 153.2 L319.0 156.2 L321.0 159.8 L321.8 160.8 L322.2 161.8 L327.0 168.2 L333.3 173.3 L339.5 176.7 L341.0 177.0 L342.5 177.7 L343.8 177.8 L346.3 178.8 L349.8 179.0 L353.8 179.7 L361.3 179.0 L366.8 177.7 L372.5 175.2 L377.3 172.0 L378.0 172.2 L379.2 173.2 L379.7 174.2 L379.0 176.0 L379.2 178.0 L380.0 179.3 L401.5 201.2 L402.7 201.8 L404.7 202.3 L406.3 202.2 L408.2 201.3 L414.7 194.7 L415.5 193.2 L415.8 191.8 L415.7 190.5 L415.2 189.3 L413.8 187.7 L393.2 166.8 L391.2 165.8 L388.7 165.8 L387.3 166.3 L385.2 164.5 L385.3 163.8 L388.5 159.3 L391.0 153.3 L391.0 152.7 L391.8 150.5 L392.0 149.2 L392.7 147.7 L393.0 140.2 L392.8 140.0 L392.5 134.0 L390.3 126.8 L386.7 120.2 L383.2 116.0 L382.8 115.3 L379.7 112.2 L376.3 109.3 L372.3 107.2 L368.3 105.3 L366.7 105.0 L362.5 103.5 L358.3 103.0 L348.7 103.2 L346.7 103.5 L342.8 104.8 L341.0 105.2 L339.2 105.8 L333.0 109.2Z M349.5 108.8 L356.0 108.7 L356.2 108.8 L361.0 109.0 L362.3 109.7 L364.2 110.0 L365.0 110.5 L366.8 111.0 L369.7 112.5 L372.5 113.7 L378.0 118.3 L382.0 123.5 L383.2 126.0 L383.7 126.5 L384.8 128.7 L385.2 130.5 L385.8 132.0 L386.0 133.3 L386.7 135.3 L387.2 140.2 L386.7 147.2 L384.8 153.7 L381.8 159.2 L378.0 163.8 L373.3 167.8 L367.2 171.2 L361.2 173.2 L355.3 173.8 L353.5 173.8 L347.8 173.2 L346.2 172.7 L345.3 172.2 L344.2 172.0 L342.3 171.3 L336.2 168.2 L331.0 163.8 L329.7 161.8 L327.0 158.7 L324.0 153.0 L323.8 151.7 L322.8 149.0 L321.8 142.3 L321.8 140.0 L323.0 132.8 L323.7 131.3 L324.2 129.0 L327.2 123.3 L330.7 118.8 L336.7 113.7 L340.0 112.0 L340.8 111.8 L342.2 111.0 L345.0 110.0 L346.2 109.8 L348.2 109.0Z" fill="#fff" fill-rule="evenodd" pointer-events="none"/></g>
+  </g>
+
+  <!-- TRANSLATION (right, yellow) -->
+  <g id="translation" class="segment" tabindex="0" role="button" aria-label="Translation">
+    <path class="shape" d="M590.3 192.5 A259.0 259.0 0 0 1 366.0 581.0 L366.0 428.0 A106.0 106.0 0 0 0 457.8 269.0 Z" fill="#FAD000" stroke="#fff" stroke-width="12" stroke-linejoin="miter"/>
+    <path class="ring" d="M452.8 278.8 A97 97 0 0 1 372.0 418.8" stroke="#FAD000" stroke-width="6" stroke-linecap="butt"/>
+    <g class="label" fill="#fff">
+      <text transform="translate(414.6 455.4) rotate(-20.0)" text-anchor="middle">T</text>
+      <text transform="translate(432.7 447.4) rotate(-28.0)" text-anchor="middle">R</text>
+      <text transform="translate(449.5 436.9) rotate(-36.0)" text-anchor="middle">A</text>
+      <text transform="translate(464.6 424.1) rotate(-44.0)" text-anchor="middle">N</text>
+      <text transform="translate(477.9 409.4) rotate(-52.0)" text-anchor="middle">S</text>
+      <text transform="translate(489.0 393.0) rotate(-60.0)" text-anchor="middle">L</text>
+      <text transform="translate(497.7 375.2) rotate(-68.0)" text-anchor="middle">A</text>
+      <text transform="translate(503.8 356.4) rotate(-76.0)" text-anchor="middle">T</text>
+      <text transform="translate(507.2 336.8) rotate(-84.0)" text-anchor="middle">I</text>
+      <text transform="translate(507.9 317.0) rotate(-92.0)" text-anchor="middle">O</text>
+      <text transform="translate(505.8 297.3) rotate(-100.0)" text-anchor="middle">N</text>
+    </g>
+    <g id="translation-icon" transform="translate(539.2 422.0) scale(0.62) translate(-533 -392)"><path d="M532.0 362.8 L531.8 363.0 L530.0 363.0 L527.0 363.8 L525.5 364.0 L520.5 366.2 L516.2 369.2 L512.0 373.5 L511.0 375.3 L510.2 376.3 L508.0 381.3 L507.8 382.8 L507.0 386.0 L507.0 392.3 L507.8 395.5 L508.0 397.0 L510.0 401.7 L510.7 402.5 L511.2 403.7 L512.0 404.5 L513.3 406.5 L517.5 410.8 L519.0 413.5 L519.8 416.8 L520.0 420.3 L521.5 424.2 L521.5 434.0 L522.0 435.3 L523.3 436.7 L525.3 437.3 L525.8 437.8 L527.0 440.2 L528.7 441.7 L531.5 442.7 L535.3 442.7 L538.0 441.8 L539.2 441.0 L540.7 439.2 L541.0 438.0 L541.5 437.5 L543.7 436.7 L544.8 435.5 L545.7 434.0 L545.7 423.7 L546.8 421.3 L547.0 417.8 L547.7 415.8 L547.8 414.0 L549.7 410.7 L553.7 406.5 L555.5 404.2 L557.8 400.0 L559.7 394.7 L560.0 391.3 L560.0 387.2 L559.8 387.0 L559.7 383.7 L559.0 382.2 L558.7 380.3 L557.3 377.3 L554.8 373.3 L550.8 369.2 L546.3 366.0 L545.5 365.8 L544.7 365.2 L543.3 364.8 L542.0 364.2 L537.0 363.0Z M528.8 438.0 L529.3 437.3 L537.5 437.3 L538.0 437.8 L538.0 438.5 L537.7 439.0 L536.7 439.7 L535.7 440.0 L531.3 440.0 L530.5 439.8 L529.0 438.7Z M524.0 431.8 L524.3 431.3 L525.3 431.0 L541.7 431.0 L542.3 431.2 L542.8 431.7 L543.0 433.2 L542.7 433.8 L541.5 434.7 L525.3 434.7 L524.0 433.3Z M524.0 425.5 L524.5 425.0 L525.2 424.8 L541.8 424.8 L542.7 425.2 L543.0 425.7 L543.0 427.5 L542.7 428.2 L542.2 428.5 L526.0 428.5 L525.8 428.7 L524.8 428.5 L524.2 428.0Z M532.5 399.2 L534.3 399.2 L535.0 399.7 L535.3 400.5 L535.3 421.3 L534.5 422.5 L532.5 422.5 L531.8 421.8 L531.8 400.0Z M539.5 390.8 L541.8 390.7 L542.8 391.2 L543.7 392.2 L544.0 392.8 L544.0 394.2 L543.5 395.2 L542.5 396.2 L541.0 396.7 L539.3 396.7 L538.5 396.5 L538.0 396.0 L537.8 393.0 L538.7 391.5Z M524.5 390.8 L526.0 390.5 L527.0 390.7 L527.7 391.0 L529.0 392.5 L529.0 395.8 L528.5 396.5 L528.2 396.7 L525.5 396.5 L524.3 396.0 L523.7 395.3 L523.0 394.2 L523.0 392.8 L523.7 391.7Z M528.3 365.8 L531.5 365.5 L535.5 365.5 L538.7 365.8 L540.7 366.7 L542.3 367.0 L546.5 369.2 L550.0 372.0 L552.5 374.7 L554.7 377.8 L556.7 382.7 L557.5 387.5 L557.5 390.8 L556.7 395.7 L555.0 399.8 L553.8 401.8 L552.0 404.3 L547.2 409.5 L546.8 410.5 L546.3 411.0 L545.0 414.5 L544.8 417.8 L544.3 419.2 L544.0 421.2 L543.5 421.8 L542.5 422.3 L538.7 422.5 L537.8 421.7 L537.8 400.2 L538.0 399.7 L538.7 399.2 L541.5 399.2 L543.0 398.8 L544.8 397.7 L545.8 396.5 L546.7 394.7 L546.7 392.3 L546.0 391.3 L545.8 390.5 L544.3 389.0 L542.5 388.0 L539.3 388.0 L537.5 389.0 L536.2 390.5 L535.5 391.8 L535.3 395.3 L535.0 396.2 L534.2 396.7 L532.7 396.7 L532.0 396.2 L531.7 392.0 L530.7 390.2 L529.7 389.2 L528.2 388.2 L527.7 388.0 L524.0 388.2 L522.3 389.2 L521.0 390.8 L520.5 392.2 L520.3 394.0 L521.0 396.2 L522.0 397.5 L524.0 398.8 L525.7 399.2 L528.3 399.2 L529.0 400.0 L529.0 421.7 L528.2 422.5 L524.5 422.3 L523.0 421.3 L522.5 419.5 L522.3 416.7 L521.8 415.2 L521.7 413.5 L520.7 411.0 L519.0 408.5 L515.0 404.3 L512.8 401.3 L512.5 400.3 L511.8 399.5 L511.7 398.5 L511.0 397.7 L510.7 395.8 L509.8 393.8 L509.8 392.2 L509.7 392.0 L509.8 384.5 L510.7 382.5 L511.0 380.7 L513.2 376.5 L516.0 373.0 L519.3 370.0 L522.8 367.8 L523.7 367.7 L524.7 367.0 L526.3 366.7Z M513.2 361.2 L510.8 363.0 L508.0 365.7 L504.2 370.5 L502.5 373.3 L501.0 376.5 L500.8 377.5 L500.2 378.7 L499.8 380.8 L499.2 382.5 L499.0 385.8 L498.8 386.0 L498.8 392.3 L499.0 392.5 L499.2 395.8 L501.2 402.3 L503.0 406.0 L505.2 409.3 L507.3 412.0 L509.5 414.2 L512.7 416.8 L514.7 418.0 L515.5 418.0 L516.2 417.5 L516.3 416.7 L516.0 416.0 L512.2 413.0 L508.7 409.5 L507.0 407.3 L504.0 402.2 L502.0 396.5 L501.7 393.2 L501.2 391.0 L501.2 387.2 L501.7 385.0 L502.0 381.7 L503.8 376.5 L505.2 373.8 L507.0 371.0 L510.0 367.3 L514.8 363.2 L518.3 361.0 L522.8 359.0 L524.0 358.8 L526.3 358.0 L528.7 357.8 L531.0 357.3 L536.0 357.3 L538.5 357.8 L539.7 357.8 L544.2 359.0 L549.0 361.2 L553.3 364.0 L555.5 365.8 L558.7 369.2 L561.2 372.7 L563.8 377.8 L564.2 379.7 L565.0 381.3 L565.2 384.0 L566.0 387.7 L566.0 390.3 L565.8 391.8 L565.2 394.2 L565.0 396.8 L564.2 398.5 L564.0 400.0 L563.2 401.3 L563.0 402.3 L562.2 403.5 L562.0 404.3 L561.2 405.3 L560.7 406.5 L558.0 410.0 L555.3 412.7 L551.0 416.2 L550.8 417.3 L551.5 418.0 L552.3 418.0 L554.3 416.8 L557.0 414.7 L559.8 411.8 L562.5 408.5 L563.0 407.3 L563.7 406.7 L564.2 405.3 L564.7 404.8 L565.0 403.7 L565.8 402.3 L566.2 400.8 L566.8 399.7 L567.0 398.0 L567.8 396.0 L568.2 390.3 L568.3 390.2 L567.8 382.2 L567.0 380.2 L566.8 378.5 L566.0 377.2 L565.7 375.5 L565.2 375.0 L564.8 373.8 L563.5 371.5 L560.8 367.7 L556.8 363.5 L552.2 360.0 L546.7 357.2 L545.2 356.8 L543.8 356.2 L542.2 356.0 L540.0 355.2 L534.0 355.0 L533.8 354.8 L527.2 355.2 L524.8 356.0 L523.2 356.2 L521.5 357.0 L520.0 357.3 L516.0 359.3Z M512.7 344.2 L510.8 345.2 L510.3 345.7 L507.2 347.2 L506.2 348.0 L505.5 348.2 L504.0 349.2 L503.2 350.2 L503.2 351.2 L505.2 356.8 L505.0 358.0 L500.8 361.8 L500.0 361.8 L494.3 359.8 L493.2 360.0 L492.0 361.2 L489.2 365.8 L487.7 368.8 L487.5 370.2 L487.8 370.8 L491.5 374.0 L493.0 375.7 L493.0 376.8 L492.0 379.3 L492.0 380.3 L491.2 381.3 L488.8 382.0 L486.7 382.2 L484.5 382.8 L483.7 383.5 L483.5 384.0 L483.3 392.0 L483.7 394.5 L484.3 395.2 L485.5 395.7 L488.8 396.2 L491.5 397.0 L492.0 398.0 L492.2 399.5 L492.8 400.8 L493.0 401.8 L492.8 402.8 L487.8 407.5 L487.5 408.2 L487.5 409.2 L487.8 410.0 L492.2 417.3 L493.5 418.3 L496.0 417.8 L500.0 416.3 L501.2 416.5 L505.0 420.3 L505.0 421.7 L503.0 427.0 L503.0 427.8 L503.3 428.5 L508.2 431.7 L512.0 433.7 L513.5 433.5 L513.8 433.0 L513.8 432.2 L513.2 431.3 L507.2 428.0 L506.0 426.7 L506.2 425.7 L506.5 425.3 L506.8 423.8 L507.8 421.3 L507.7 419.2 L501.7 413.3 L500.7 413.3 L496.3 415.0 L494.3 415.3 L492.8 413.5 L491.5 410.8 L490.7 409.7 L490.7 408.5 L495.8 403.5 L495.8 401.7 L494.8 399.7 L494.7 397.5 L493.7 395.0 L492.5 394.3 L489.8 394.0 L486.8 393.2 L486.2 392.7 L485.8 391.5 L485.8 386.0 L486.0 385.5 L486.8 384.8 L488.5 384.7 L491.2 383.8 L492.5 383.8 L493.5 383.5 L494.7 380.8 L494.8 378.7 L495.8 376.5 L495.8 374.5 L490.7 369.7 L490.7 368.7 L492.8 365.2 L493.0 364.5 L493.7 363.5 L494.7 362.7 L500.7 364.8 L501.7 364.8 L502.3 364.5 L508.0 358.7 L507.8 356.5 L507.2 355.0 L506.7 353.0 L506.2 352.2 L506.2 351.2 L509.2 349.0 L512.5 347.3 L513.5 347.5 L516.0 350.3 L518.3 352.5 L519.0 352.5 L520.3 351.8 L521.2 351.8 L522.8 351.0 L525.8 350.7 L527.2 350.2 L527.8 349.5 L528.0 348.2 L528.7 347.0 L528.8 343.7 L529.5 342.8 L530.0 342.7 L537.0 342.7 L537.7 343.0 L538.0 343.5 L538.0 344.7 L538.5 347.0 L539.0 348.2 L539.0 349.2 L539.7 350.0 L541.2 350.7 L544.2 351.0 L545.3 351.7 L547.3 352.0 L548.0 352.5 L548.7 352.5 L549.2 352.2 L553.3 347.7 L553.8 347.3 L554.8 347.3 L559.5 350.0 L560.8 351.2 L561.0 352.0 L560.2 353.7 L560.0 354.8 L559.0 357.2 L559.0 358.5 L564.8 364.5 L565.5 364.8 L567.0 364.7 L571.7 362.8 L572.7 362.8 L573.3 363.5 L575.7 367.3 L576.7 369.5 L571.2 374.7 L571.2 376.2 L572.0 378.0 L573.0 382.7 L574.0 383.7 L575.8 383.8 L578.5 384.7 L580.3 384.8 L581.0 385.3 L581.2 385.8 L581.2 392.2 L580.8 392.8 L579.8 393.3 L579.2 393.3 L577.3 394.0 L575.2 394.2 L573.5 394.8 L573.0 395.5 L572.0 400.3 L571.2 402.2 L571.2 403.5 L573.3 405.7 L576.3 408.2 L576.5 409.3 L575.8 410.7 L575.2 411.5 L574.0 413.8 L572.8 415.2 L572.0 415.3 L566.3 413.3 L565.3 413.3 L559.3 419.2 L559.0 419.8 L559.0 420.7 L559.8 422.5 L560.2 424.2 L560.8 425.3 L561.0 426.7 L560.2 427.8 L553.5 431.7 L553.2 432.7 L553.8 433.5 L554.2 433.7 L555.5 433.5 L560.3 430.8 L563.3 428.8 L563.8 428.2 L563.8 426.2 L562.8 424.0 L562.7 422.5 L562.0 421.5 L561.8 420.8 L562.0 420.3 L566.2 416.3 L567.0 416.3 L567.5 416.7 L568.7 416.8 L570.5 417.7 L572.3 418.0 L572.8 418.3 L574.0 418.2 L574.7 417.7 L579.7 409.2 L579.7 408.0 L579.3 407.5 L575.2 403.8 L574.0 402.3 L574.8 399.7 L575.0 398.0 L575.7 397.0 L578.2 396.2 L582.2 395.5 L583.2 394.8 L583.5 394.3 L583.7 393.3 L583.7 385.2 L583.3 383.5 L582.8 383.0 L581.2 382.3 L577.5 381.8 L576.0 381.3 L575.0 380.3 L574.7 378.3 L574.0 376.7 L574.0 375.5 L579.5 370.5 L579.7 369.3 L579.0 368.3 L578.8 367.5 L578.2 366.7 L575.5 361.8 L574.0 360.0 L572.8 359.8 L571.5 360.2 L570.0 360.8 L568.0 361.3 L567.2 361.8 L565.8 361.7 L561.8 357.5 L561.8 356.8 L562.7 355.3 L562.8 353.8 L563.8 351.5 L563.8 350.3 L563.5 349.7 L561.5 348.2 L554.3 344.2 L553.2 344.2 L552.7 344.5 L548.3 349.2 L547.5 349.5 L546.3 349.0 L544.7 348.8 L543.7 348.3 L542.2 348.0 L541.3 347.3 L541.0 346.5 L540.8 344.5 L540.2 341.7 L539.2 340.3 L538.2 340.0 L528.7 340.0 L527.8 340.3 L527.2 341.0 L526.8 341.8 L526.8 343.0 L526.2 344.3 L525.7 347.5 L522.5 348.8 L520.7 349.0 L520.0 349.3 L519.2 349.3 L518.5 349.0 L514.2 344.3Z" fill="#fff" fill-rule="evenodd" pointer-events="none"/></g>
+  </g>
+
+  <!-- WORKFORCE (left, orange) -->
+  <g id="workforce" class="segment" tabindex="0" role="button" aria-label="Workforce">
+    <path class="shape" d="M366.0 581.0 A259.0 259.0 0 0 1 141.7 192.5 L274.2 269.0 A106.0 106.0 0 0 0 366.0 428.0 Z" fill="#F06A00" stroke="#fff" stroke-width="12" stroke-linejoin="miter"/>
+    <path class="ring" d="M360.0 418.8 A97 97 0 0 1 279.2 278.8" stroke="#F06A00" stroke-width="6" stroke-linecap="butt"/>
+    <g class="label" fill="#fff">
+      <text transform="translate(224.1 317.0) rotate(92.0)" text-anchor="middle">W</text>
+      <text transform="translate(224.8 336.8) rotate(84.0)" text-anchor="middle">O</text>
+      <text transform="translate(228.2 356.4) rotate(76.0)" text-anchor="middle">R</text>
+      <text transform="translate(234.3 375.2) rotate(68.0)" text-anchor="middle">K</text>
+      <text transform="translate(243.0 393.0) rotate(60.0)" text-anchor="middle">F</text>
+      <text transform="translate(254.1 409.4) rotate(52.0)" text-anchor="middle">O</text>
+      <text transform="translate(267.4 424.1) rotate(44.0)" text-anchor="middle">R</text>
+      <text transform="translate(282.5 436.9) rotate(36.0)" text-anchor="middle">C</text>
+      <text transform="translate(299.3 447.4) rotate(28.0)" text-anchor="middle">E</text>
+    </g>
+    <g id="workforce-icon" transform="translate(192.8 422.0) scale(0.62) translate(-200 -392)"><path d="M238.3 431.7 L237.7 432.5 L238.0 433.5 L239.3 434.7 L240.2 434.5 L240.8 433.7 L240.7 432.7 L239.3 431.7Z M192.5 377.0 L192.2 377.3 L192.2 378.3 L201.0 387.7 L201.2 390.0 L200.8 392.2 L200.2 393.2 L198.5 394.7 L197.5 395.0 L195.5 395.2 L195.0 395.5 L194.2 395.5 L184.3 386.3 L183.3 386.2 L182.0 389.3 L181.8 395.5 L182.2 397.8 L182.8 399.0 L183.2 400.5 L185.0 403.5 L189.0 407.5 L192.7 409.5 L195.3 410.0 L197.2 410.7 L201.0 410.7 L202.7 410.0 L203.7 409.8 L204.5 410.0 L210.8 416.3 L233.8 440.7 L235.0 441.5 L238.5 442.7 L240.8 442.7 L243.7 441.8 L245.7 440.7 L247.8 438.2 L249.0 435.2 L249.2 431.8 L248.7 429.7 L247.8 428.2 L245.5 425.7 L237.2 417.8 L231.7 413.0 L224.5 406.2 L219.2 401.7 L216.0 398.5 L215.8 397.8 L216.5 395.2 L216.7 392.7 L216.0 389.8 L215.8 387.7 L213.8 383.5 L212.7 382.0 L209.5 379.0 L206.3 377.2 L202.8 376.0 L198.3 375.7 L195.5 376.0 L194.0 376.7Z M197.0 378.5 L198.2 378.2 L200.5 378.2 L204.3 379.0 L206.5 380.0 L209.5 382.3 L211.0 384.0 L213.0 387.2 L213.2 388.3 L214.0 390.2 L214.0 396.7 L213.3 398.3 L213.3 399.3 L225.7 410.8 L230.5 415.0 L238.0 422.2 L243.3 426.8 L245.0 428.5 L245.7 429.5 L246.5 431.8 L246.7 433.7 L245.8 436.5 L244.0 438.7 L242.2 439.8 L240.2 440.2 L237.8 440.0 L235.5 438.8 L233.0 436.5 L225.7 428.3 L217.0 419.3 L212.2 413.8 L205.7 407.2 L205.2 407.0 L203.3 407.8 L200.0 408.2 L195.0 407.8 L193.5 407.0 L192.5 406.8 L190.8 405.7 L187.0 401.8 L186.0 400.5 L184.8 398.2 L184.7 396.5 L184.0 394.7 L184.0 391.8 L184.7 390.8 L185.7 391.0 L193.2 398.2 L193.7 398.3 L197.2 397.5 L198.5 396.8 L200.2 396.7 L201.7 395.8 L202.7 394.2 L203.0 391.7 L203.8 389.8 L204.0 388.2 L203.8 387.3 L196.7 379.7 L196.5 379.2Z M196.2 365.0 L191.2 366.0 L185.8 368.2 L181.7 370.8 L177.3 375.0 L174.2 379.7 L173.0 382.2 L172.8 383.2 L172.2 384.3 L171.8 386.5 L171.0 389.5 L171.0 396.8 L171.8 399.7 L172.0 401.3 L172.8 403.0 L173.2 404.5 L174.0 405.7 L174.2 406.5 L175.0 407.5 L176.0 409.3 L177.5 411.2 L182.2 415.7 L185.2 417.7 L186.2 418.0 L187.0 418.7 L188.3 419.0 L189.7 419.8 L191.2 420.0 L191.8 420.5 L193.0 420.8 L194.7 420.8 L198.5 421.5 L200.3 421.5 L206.0 420.7 L206.7 420.2 L206.8 419.0 L206.5 418.3 L206.2 418.2 L205.0 418.2 L203.5 418.8 L202.3 419.0 L196.8 419.0 L195.7 418.8 L194.2 418.2 L191.7 417.8 L190.2 417.0 L189.5 417.0 L187.2 415.8 L186.3 415.2 L185.7 415.0 L181.7 411.8 L178.0 407.7 L175.8 404.0 L175.8 403.5 L175.0 402.2 L174.7 400.3 L173.8 398.3 L173.7 395.0 L173.5 394.8 L173.5 390.7 L173.8 387.5 L174.7 385.3 L174.8 384.2 L177.0 379.8 L179.2 376.8 L182.3 373.7 L184.7 371.8 L187.5 370.2 L190.5 368.8 L194.0 367.8 L198.2 367.3 L202.2 367.5 L205.8 368.2 L210.0 369.7 L214.2 372.2 L215.7 373.3 L218.8 376.5 L220.8 379.2 L223.0 383.3 L223.2 384.5 L224.0 386.2 L224.2 388.2 L224.8 390.3 L225.0 392.0 L224.8 395.8 L224.2 398.2 L224.2 399.3 L224.5 400.2 L225.3 400.7 L226.3 399.8 L226.8 398.8 L227.2 395.5 L227.2 390.7 L227.0 390.5 L226.8 387.2 L226.0 385.2 L225.8 383.7 L223.7 379.0 L220.7 374.8 L217.2 371.3 L212.2 368.0 L207.2 366.0 L202.2 365.0Z M195.2 343.5 L191.2 344.2 L190.5 344.5 L190.2 345.0 L189.8 348.5 L189.0 351.0 L189.0 352.8 L188.7 353.8 L187.8 354.7 L181.0 357.3 L179.8 358.0 L178.5 358.0 L171.0 353.2 L169.5 353.0 L165.8 355.8 L160.5 361.3 L158.8 363.7 L158.7 364.7 L159.2 366.7 L163.5 372.8 L163.7 374.2 L163.0 375.3 L162.8 376.3 L162.2 377.3 L161.8 378.7 L161.0 380.2 L160.8 381.2 L159.8 382.2 L158.7 382.7 L155.7 383.0 L154.0 383.7 L151.0 384.0 L150.2 384.5 L149.8 385.2 L149.2 388.3 L149.2 390.3 L149.0 390.5 L149.2 398.0 L149.5 400.3 L149.8 401.2 L150.3 401.7 L152.7 402.0 L154.0 402.7 L156.2 402.8 L158.0 403.7 L159.7 403.8 L160.7 404.5 L161.2 406.2 L161.8 407.3 L162.0 408.3 L163.8 412.3 L163.8 413.3 L159.2 420.0 L158.7 421.3 L158.7 422.3 L161.2 425.8 L164.2 429.0 L167.2 431.7 L169.3 433.2 L170.5 433.5 L172.5 432.2 L173.7 431.7 L174.3 431.0 L175.7 430.5 L179.0 428.3 L179.8 428.2 L180.7 428.7 L182.0 429.0 L183.0 429.7 L184.0 429.8 L185.7 430.8 L186.3 430.8 L187.5 431.5 L188.5 432.5 L189.0 434.2 L189.2 436.3 L189.8 437.8 L190.2 440.8 L190.5 441.5 L191.0 441.8 L195.5 442.7 L203.8 442.7 L207.2 442.0 L207.8 441.5 L208.0 439.8 L208.7 438.5 L208.8 436.3 L209.7 434.2 L210.0 432.2 L211.3 431.0 L212.7 430.8 L214.3 430.0 L215.7 429.7 L216.5 428.5 L216.5 427.8 L216.2 427.5 L212.7 428.0 L211.0 428.8 L209.3 429.2 L208.0 430.2 L207.2 432.3 L207.0 435.0 L206.2 437.2 L206.0 439.3 L205.2 440.0 L193.5 440.0 L192.7 439.5 L192.0 438.2 L191.7 434.8 L190.8 432.5 L190.8 430.8 L190.7 430.3 L189.5 429.2 L188.3 429.0 L187.0 428.2 L185.5 427.8 L184.2 427.0 L183.0 426.8 L182.2 426.2 L180.7 425.8 L179.7 425.2 L179.0 425.2 L177.5 426.0 L176.7 426.8 L174.3 428.2 L172.2 429.8 L171.3 430.2 L170.7 430.8 L170.2 430.8 L166.3 427.7 L164.2 425.5 L162.0 422.8 L161.5 421.8 L161.5 421.2 L165.8 414.2 L166.7 413.2 L166.7 412.0 L164.8 408.7 L164.7 407.8 L163.8 406.3 L163.5 404.8 L163.0 404.0 L162.8 402.8 L162.3 402.0 L161.0 401.7 L160.2 401.2 L156.8 400.8 L155.5 400.2 L152.5 399.8 L151.8 399.2 L151.8 387.5 L152.8 386.5 L155.0 385.8 L157.7 385.5 L159.3 384.8 L161.2 384.7 L162.0 384.3 L162.7 383.5 L163.0 381.7 L163.7 380.5 L163.8 379.5 L166.7 373.5 L165.7 371.5 L164.8 370.5 L161.5 365.0 L161.5 364.2 L162.2 363.2 L166.5 358.7 L169.8 355.8 L170.7 355.8 L178.3 360.8 L179.0 361.0 L180.0 360.8 L181.5 360.0 L182.3 359.8 L186.7 357.8 L189.5 356.8 L190.5 356.0 L190.8 355.3 L191.0 352.8 L191.7 351.2 L192.0 347.5 L192.8 346.5 L193.5 346.2 L196.5 345.8 L202.0 345.8 L205.3 346.3 L206.0 347.2 L206.2 349.0 L206.7 349.8 L207.0 351.2 L207.2 353.7 L207.8 355.0 L208.0 356.2 L208.7 356.8 L216.7 359.8 L217.8 360.5 L219.5 360.8 L227.0 356.2 L228.2 355.8 L229.5 356.8 L237.0 364.5 L236.7 365.5 L232.0 372.2 L231.8 373.8 L233.0 376.0 L233.2 376.8 L234.0 378.3 L234.2 379.3 L235.0 380.8 L235.5 383.2 L236.5 384.5 L238.8 384.8 L240.5 385.5 L243.5 385.8 L245.5 386.5 L246.3 387.3 L246.8 390.8 L246.8 395.8 L246.5 398.5 L246.2 399.3 L245.7 399.8 L243.5 400.2 L242.0 400.8 L238.7 401.2 L236.0 402.2 L235.3 403.3 L234.8 405.5 L234.2 406.7 L234.0 409.0 L234.5 409.8 L235.2 409.8 L235.8 409.3 L236.8 407.2 L237.0 405.7 L238.3 404.0 L240.7 403.7 L242.5 402.8 L244.7 402.7 L246.0 402.0 L248.0 401.7 L248.5 401.2 L248.8 400.2 L249.0 396.2 L249.2 396.0 L249.2 389.7 L248.7 385.8 L248.2 384.8 L247.5 384.2 L245.0 383.8 L242.5 383.0 L239.3 382.5 L238.3 382.0 L237.2 380.3 L236.8 379.0 L236.0 377.5 L235.8 376.5 L235.0 375.0 L234.7 373.2 L238.0 367.7 L239.8 365.0 L239.8 364.2 L238.2 361.8 L235.7 359.0 L231.8 355.3 L228.8 353.0 L227.3 352.8 L219.5 358.0 L218.8 358.0 L214.2 356.0 L213.7 356.0 L212.2 355.2 L210.8 354.8 L210.0 354.0 L209.7 351.8 L208.8 349.5 L208.7 347.2 L208.2 346.2 L207.8 344.7 L207.3 344.2 L203.2 343.5Z" fill="#fff" fill-rule="evenodd" pointer-events="none"/></g>
+  </g>
+
+  <!-- CENTER -->
+  <g id="center">
+    <circle id="center-circle" cx="366" cy="322" r="90" fill="#fff"/>
+  </g>
+
+</g>
+
+<g id="border" pointer-events="none" stroke="#000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <circle id="border-circle" cx="366" cy="322" r="272"/>
+  <path id="arrow-270" d="M359.2 45.8 L366.0 50.0 L359.2 54.2"/>
+  <path id="arrow-30" d="M608.6 454.2 L601.6 458.0 L601.3 450.0"/>
+  <path id="arrow-150" d="M130.2 466.0 L130.4 458.0 L137.5 461.8"/>
+</g>
+
+
+</svg>
+
+</div>
+<div class="info">
+<div class="hint" id="hint"><span>ASCEND</span><strong>Engine Strategic Plan</strong><p>Click on a topic to explore technical elements of the strategic framework.</p></div>
+<div class="panel" data-zone="research"><div class="ard"><div class="ard-head"><span>ASCEND</span><strong>Research &amp; Development</strong></div><div class="ard-subwrap"><div><p class="ard-sub">ASCEND Engine R&amp;D investments accelerate innovation in the unique technical areas (TAs) of advanced sensing for novel data generation; computational analytics for the transformation of these data through AI-driven scientific modeling and simulation; and decision support tools to deliver operational products and services. The integration of these assets through our intentional program design unlocks convergent technology development in areas like next-generation digital twins, establishing our region as a national leader in this emerging innovation area.</p></div></div><div class="ard-card" tabindex="0"><div class="ard-box"><div class="ard-title"><b>TA1</b><em>Advanced sensing and data generation</em></div><div class="ard-panel"><div class="ard-body"><p>The ASCEND Engine invests in innovation that supports cost-effective, high-quality, and easily deployed environmental sensing assets. This includes aerial and space-based remote sensing, field-based dual-comb spectroscopy, and distributed in situ sensor networks. Importantly, the ASCEND Engine also plays a critical role in shaping standards, validation, promoting interoperability, and incentivizing competition through massive, open datasets.</p><p class="ard-fund"><b>Funding</b>NSF R&amp;D</p><p class="ard-ex-title">Examples</p><ul class="ard-ex"><li>Low-cost distributed sensor networks</li><li>Aerial, space, field-based remote sensing</li><li>Biorepositories</li></ul></div></div></div></div><div class="ard-card" tabindex="0"><div class="ard-box"><div class="ard-title"><b>TA2</b><em>Computational analytics</em></div><div class="ard-panel"><div class="ard-body"><p>The ASCEND Engine believes that blending physics-based and data-driven approaches is critical for advancing trustworthy AI that can extract insight, predict risk, and explore future scenarios at scales relevant to real-world decisions. The ASCEND Engine invests in key areas such as physics-informed machine learning, surrogate modeling, and edge-computing techniques that transform large amounts of sensing data into usable intelligence. The ASCEND Engine resources our ecosystem with unprecedented high-performance computing and hosts hackathons and trainings to infuse our portfolio with deep learning expertise.</p><p class="ard-fund"><b>Funding</b>NSF R&amp;D, philanthropic</p><p class="ard-ex-title">Examples</p><ul class="ard-ex"><li>Digital twinning</li><li>Knowledge-based machine learning</li><li>Causal modeling</li></ul></div></div></div></div><div class="ard-card" tabindex="0"><div class="ard-box"><div class="ard-title"><b>TA3</b><em>Decision support products &amp; services</em></div><div class="ard-panel"><div class="ard-body"><p>The “last mile” of the ASCEND value chain, this technical area closes the loop by transforming research into decision-support tools, commercial products, and public services for wildfire preparedness, water management, soil health monitoring, and air quality using multi-layer digital twins. These simulation environments combine real-time sensing data with physics-informed AI to establish predictive, adaptive decision-making for critical infrastructure and natural systems, serving both commercial markets and public sector needs.</p><p class="ard-fund"><b>Funding</b>Translation grants, industry co-investment</p><p class="ard-ex-title">Examples</p><ul class="ard-ex"><li>Human-machine teaming for wildfire management</li><li>Real-time sensor-driven</li><li>Resource allocation in ag ops</li></ul></div></div></div></div></div></div>
+<div class="panel" data-zone="translation"><div class="ati"><div class="ati-head"><span>ASCEND</span><strong>Translation of Innovations</strong></div><div class="ati-subwrap"><div><!-- PLACEHOLDER intro: replace with approved program language --><p class="ati-sub">ASCEND Engine translation programming carries technologies from first pilots to scaled companies: we connect innovators with real-world customers, accelerate company formation and IP licensing, and help growing firms make the leap from startup to scaleup.</p></div></div><div class="ati-card" tabindex="0"><div class="ati-box"><div class="ati-title"><em>Facilitating initial customer pilots</em></div><div class="ati-panel"><div class="ati-body"><p>Identify and facilitate pilot opportunities in real-world customer settings.</p><p class="ati-fund"><b>Funding</b>Translation &amp; SBIR grants</p><p class="ati-ex-title">Examples</p><ul class="ati-ex"><li>Customer and test bed identification &amp; introductions</li><li>Execution steps and goal planning</li><li>Outcome evaluation and framing</li></ul></div></div></div></div><div class="ati-card" tabindex="0"><div class="ati-box"><div class="ati-title"><em>Accelerating commercialization pathways</em></div><div class="ati-panel"><div class="ati-body"><p>Provide world-class comprehensive support to catalyze either company or IP licensing pathways.</p><p class="ati-fund"><b>Funding</b>Translation grants, SBIR grants, seed capital</p><p class="ati-ex-title">Examples</p><ul class="ati-ex"><li>New company formation</li><li>Business advisory</li><li>Connections to customers &amp; partners</li><li>Investor fundraising preparation &amp; connections</li><li>IP licensing support</li></ul></div></div></div></div><div class="ati-card" tabindex="0"><div class="ati-box"><div class="ati-title"><em>Scaling companies &amp; technologies</em></div><div class="ati-panel"><div class="ati-body"><p>Help growing companies and technologies as they transition from the startup to the scaleup stage.</p><p class="ati-fund"><b>Funding</b>Series A+ capital</p><p class="ati-ex-title">Examples</p><ul class="ati-ex"><li>Advisory and connections in go-to-market</li><li>Leadership and team building</li><li>Performance management</li><li>Supply chain &amp; manufacturing</li><li>Capital fundraising</li></ul></div></div></div></div></div></div>
+<div class="panel" data-zone="workforce"><div class="awd"><div class="awd-head"><span>ASCEND</span><strong>Workforce Development</strong></div><div class="awd-subwrap"><div><p class="awd-sub">A skilled workforce is integral to the Engine's vision of an ASCEND Technologies-focused innovation ecosystem. The CO-WY Engine collaborates with industry partners, universities, and community colleges to develop training programs supporting ASCEND education and technologies across Colorado and Wyoming.</p></div></div><div class="awd-card" tabindex="0"><div class="awd-box"><div class="awd-title"><em>K-12</em></div><div class="awd-panel"><div class="awd-body"><p>Hands-on STEM learning to ignite early interest in ASCEND fields.</p><p class="awd-fund"><b>Funding</b>Education Funding, Philanthropic Grants, Development Funding (Rural, Community, and Workforce Pipeline)</p><p class="awd-ex-title">Examples</p><ul class="awd-ex"><li>Mobile STEM labs and community outreach</li><li>Tribal STEM education initiatives</li><li>Robotics and drone programs</li><li>Environmental sensing curriculum development</li><li>STEM education programming</li></ul></div></div></div></div><div class="awd-card" tabindex="0"><div class="awd-box"><div class="awd-title"><em>Post-secondary Training</em></div><div class="awd-panel"><div class="awd-body"><p>ASCEND career-connected programs for non-degree learners to build skills.</p><p class="awd-fund"><b>Funding</b>Workforce Development Grants, Economic Development Grants, State Workforce Funding, Industry Partnerships</p><p class="awd-ex-title">Examples</p><ul class="awd-ex"><li>Certifications in geospatial analytics</li><li>Workforce upskilling programs</li><li>Apprenticeship opportunities</li><li>Community college partnerships</li><li>Job placement and retention programs</li></ul></div></div></div></div><div class="awd-card" tabindex="0"><div class="awd-box"><div class="awd-title"><em>College-level Pathways</em></div><div class="awd-panel"><div class="awd-body"><p>ASCEND-specific curriculum at the college level.</p><p class="awd-fund"><b>Funding</b>NSF R&amp;D Grants, Higher Education Funding, Development Grants, Industry Sponsorships, Translation Funding</p><p class="awd-ex-title">Examples</p><ul class="awd-ex"><li>Systems engineering degree pathways</li><li>Research assistantships</li><li>Industry internships</li><li>Undergraduate research opportunities</li><li>Graduate training opportunities</li></ul></div></div></div></div></div></div>
+</div>
+</div>
+<script>
+(function(){
+  var app=document.getElementById('ascend-app'),hint=document.getElementById('hint');
+  var segs=app.querySelectorAll('.segment'),panels=app.querySelectorAll('.panel');
+  function select(id){
+    segs.forEach(function(s){s.classList.toggle('selected',s.id===id)});
+    panels.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-zone')===id)});
+    hint.classList.add('hidden');
+  }
+  segs.forEach(function(s){
+    s.addEventListener('click',function(){select(s.id)});
+    s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(s.id)}});
+  });
+})();
+</script>
+</body></html>
